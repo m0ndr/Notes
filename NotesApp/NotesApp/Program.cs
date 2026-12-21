@@ -12,6 +12,7 @@ namespace NotesApp
             Console.WriteLine("Приложение заметок.");
             Console.WriteLine("1. Добавить заметку");
             Console.WriteLine("2. Показать заметки");
+            Console.WriteLine("3. Удалить заметку");
             Console.WriteLine("4. Найти заметку");
             Console.WriteLine("0. Выход(нажмите дважды Enter)");
             Console.Write("Выбрать действие: ");
@@ -27,6 +28,10 @@ namespace NotesApp
             else if (choice == "4")
             {
                 SearchNote();
+            }
+            else if (choice == "3")
+            {
+                DeleteNote();
             }
             else if (choice == "0")
             {
@@ -82,6 +87,27 @@ namespace NotesApp
             if (found == false)
             {
                 Console.WriteLine("Заметки не найдены");
+            }
+        static void DeleteNote()
+        {
+            if (notes.Count == 0)
+            {
+                Console.WriteLine("Список заметок пуст!");
+            }
+            else
+            {
+                ShowNotes();
+                Console.Write("Введите номер заметки: ");
+                int number = Convert.ToInt32(Console.ReadLine());
+                if (number > 0 && number <= notes.Count)
+                {
+                    notes.RemoveAt(number - 1);
+                    Console.WriteLine("Заметка удалена!");
+                }
+                else
+                {
+                    Console.WriteLine("Такой заметки нет!");
+                }
             }
         }
     }
