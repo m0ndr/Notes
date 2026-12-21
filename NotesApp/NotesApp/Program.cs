@@ -12,6 +12,7 @@ namespace NotesApp
             Console.WriteLine("Приложение заметок.");
             Console.WriteLine("1. Добавить заметку");
             Console.WriteLine("2. Показать заметки");
+            Console.WriteLine("4. Найти заметку");
             Console.WriteLine("0. Выход(нажмите дважды Enter)");
             Console.Write("Выбрать действие: ");
             string choice = Console.ReadLine();
@@ -22,6 +23,10 @@ namespace NotesApp
             else if (choice == "2")
             {
                 ShowNotes();
+            }
+            else if (choice == "4")
+            {
+                SearchNote();
             }
             else if (choice == "0")
             {
@@ -59,6 +64,24 @@ namespace NotesApp
             else
             {
                 Console.WriteLine("Заметка пустая!!!");
+            }
+        }
+        static void SearchNote()
+        {
+            Console.Write("Введите слово для поиска: ");
+            string search = Console.ReadLine();
+            bool found = false;
+            for (int i = 0;i < notes.Count; i++)
+            {
+                if (notes[i].Contains(search))
+                {
+                    Console.WriteLine((i+1) + ". " + notes[i]);
+                    found = true;
+                }
+            }
+            if (found == false)
+            {
+                Console.WriteLine("Заметки не найдены");
             }
         }
     }
