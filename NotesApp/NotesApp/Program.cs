@@ -1,3 +1,4 @@
+﻿using System.ComponentModel.Design;
 ﻿using System.Diagnostics;
 using System.Runtime.InteropServices;
 
@@ -10,12 +11,17 @@ namespace NotesApp
         {
             Console.WriteLine("Приложение заметок.");
             Console.WriteLine("1. Добавить заметку");
+            Console.WriteLine("2. Показать заметки");
             Console.WriteLine("0. Выход(нажмите дважды Enter)");
             Console.Write("Выбрать действие: ");
             string choice = Console.ReadLine();
             if (choice == "1")
             {
                 AddNote();
+            }
+            else if (choice == "2")
+            {
+                ShowNotes();
             }
             else if (choice == "0")
             {
@@ -24,6 +30,21 @@ namespace NotesApp
             else
             {
                 Console.WriteLine("Неверный выбор!");
+            }
+        }
+        static void ShowNotes()
+        {
+            if (notes.Count == 0)
+            {
+                Console.WriteLine("Список заметок пуст!");
+            }
+            else
+            {
+                Console.WriteLine("Список заметок:");
+                for (int i = 0; i < notes.Count; i++)
+                {
+                    Console.WriteLine((i + 1) + ". " + notes[i]);
+                }
             }
         }
         static void AddNote()
