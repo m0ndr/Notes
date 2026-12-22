@@ -10,7 +10,7 @@ namespace NotesApp
         static void Main(string[] args)
         {
             Console.WriteLine("Приложение заметок.");
-            Console.WriteLine("1. Добавить заметку");
+            Console.WriteLine("1. Ошибка");
             Console.WriteLine("2. Показать заметки");
             Console.WriteLine("3. Удалить заметку");
             Console.WriteLine("4. Найти заметку");
@@ -76,11 +76,11 @@ namespace NotesApp
             Console.Write("Введите слово для поиска: ");
             string search = Console.ReadLine();
             bool found = false;
-            for (int i = 0;i < notes.Count; i++)
+            for (int i = 0; i < notes.Count; i++)
             {
                 if (notes[i].Contains(search))
                 {
-                    Console.WriteLine((i+1) + ". " + notes[i]);
+                    Console.WriteLine((i + 1) + ". " + notes[i]);
                     found = true;
                 }
             }
@@ -88,6 +88,7 @@ namespace NotesApp
             {
                 Console.WriteLine("Заметки не найдены");
             }
+        }
         static void DeleteNote()
         {
             if (notes.Count == 0)
